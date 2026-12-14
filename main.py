@@ -32,6 +32,10 @@ def validate(text):
         problems.append("padded")
     if text.count("—") > 1:
         problems.append("more than one dash")
+    if not text.startswith("Sorry"):
+        problems.append("no apology up front")
+    if not text.endswith("."):
+        problems.append("no closing period")
     if problems:
         raise ValueError("invalid entry: " + ", ".join(problems))
     return text
